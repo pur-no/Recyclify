@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once 'includes/session.php';
 include 'includes/db_connect.php';
 
 // Ensure the user is logged in, has the correct role, and the request is POST

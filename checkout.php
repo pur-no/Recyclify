@@ -127,7 +127,7 @@ $page_title = 'Checkout - Recyclify';
 require 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/checkout.css">
+<link rel="stylesheet" href="CSS/checkout.css">
 
 <main class="container">
     <h1>Checkout</h1>

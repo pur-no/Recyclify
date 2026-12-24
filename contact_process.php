@@ -8,7 +8,7 @@ $message = isset($_GET['message']) ? $_GET['message'] : 'Thank you for contactin
 
 ?>
 
-<link rel="stylesheet" href="css/contact_process.css">
+<link rel="stylesheet" href="CSS/contact_process.css">
 
 <div class="message-container">
   <div class="message-box <?php echo htmlspecialchars($status); ?>">

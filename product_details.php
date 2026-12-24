@@ -1,6 +1,6 @@
 <?php
 include 'includes/db_connect.php'; // Include database connection
-session_start(); // Start session to check logged-in user
+require_once 'includes/session.php'; // Start session to check logged-in user
 
 // Check if the product ID is provided in the URL
 if (isset($_GET['id'])) {
@@ -36,17 +36,17 @@ if ($product['status'] === 'sold') {
 }
 ?>
 
-<link rel="stylesheet" href="css/product_details.css">
+<link rel="stylesheet" href="CSS/product_details.css">
 
 <main class="container">
     <section class="product-details">
         <h2><?php echo htmlspecialchars($product['ProductName']); ?></h2>
         
         <!-- Display product image -->
-        <?php if (!empty($product['ProductImage'])): ?>
-            <img src="uploads/<?php echo htmlspecialchars($product['ProductImage']); ?>" alt="Product Image" class="product-image">
+        <?php if (!empty($product['Image'])): ?>
+            <img src="uploads/product_images/<?php echo htmlspecialchars($product['Image']); ?>" alt="Product Image" class="product-image">
         <?php else: ?>
-            <img src="images/placeholder.png" alt="No Image Available" class="product-image">
+            <img src="images/logo_recyclify.png" alt="No Image Available" class="product-image">
         <?php endif; ?>
         
         <p><?php echo htmlspecialchars($product['ProductDescription']); ?></p>

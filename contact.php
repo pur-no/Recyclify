@@ -1,7 +1,7 @@
 <?php include 'includes/header.php'; ?>
 
-<link rel="stylesheet" href="css/contact.css">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="CSS/contact.css">
+<link rel="stylesheet" href="CSS/style.css">
 
 <main class="contact-container">
     <header class="contact-header">

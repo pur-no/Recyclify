@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once 'includes/session.php';
 include 'includes/db_connect.php'; // Include database connection
 
 // Ensure user is logged in
@@ -81,7 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Product</title>
-    <link rel="stylesheet" href="css/add_product.css">
+    <link rel="stylesheet" href="CSS/add_product.css">
 </head>
 <body>
 

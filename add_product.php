@@ -86,7 +86,7 @@ $page_title = 'Add Product - Recyclify';
 require 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/add_product.css">
+<link rel="stylesheet" href="CSS/add_product.css">
 
 <main class="container">
     <form action="add_product.php" method="POST" enctype="multipart/form-data">

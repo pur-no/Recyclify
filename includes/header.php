@@ -24,16 +24,16 @@ $cart_items_count = isset($_SESSION['cart']) ? count($_SESSION['cart']) : 0;
     <link rel="icon" href="images/favicon.ico">
     
     <!-- Preload CSS -->
-    <link rel="preload" href="css/style.css" as="style">
-    <link rel="preload" href="css/header.css" as="style">
+    <link rel="preload" href="CSS/style.css" as="style">
+    <link rel="preload" href="CSS/header.css" as="style">
     
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/header.css">
     
     <!-- Dark mode CSS if enabled -->
     <?php if ($theme === 'dark'): ?>
-    <link rel="stylesheet" href="css/dark.css">
+    <link rel="stylesheet" href="CSS/dark.css">
     <?php endif; ?>
 </head>
 <body>

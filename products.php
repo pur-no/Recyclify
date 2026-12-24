@@ -1,6 +1,6 @@
 <?php
 // Start session and include the header
-session_start();
+require_once 'includes/session.php';
 include 'includes/header.php';
 include 'includes/db_connect.php'; // Include the database connection
 
@@ -26,8 +26,8 @@ try {
 }
 ?>
 
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/products.css">
+<link rel="stylesheet" href="CSS/style.css">
+<link rel="stylesheet" href="CSS/products.css">
 
 <main class="container">
     <h1>All Products</h1>
@@ -38,7 +38,7 @@ try {
                 <div class="product-item">
                     <img src="uploads/product_images/<?php echo htmlspecialchars($product['Image']); ?>" 
                          alt="<?php echo htmlspecialchars($product['ProductName']); ?>" 
-                         onerror="this.src='images/default_product.png';">
+                         onerror="this.src='images/logo_recyclify.png';">
                     <div class="product-details">
                         <h3><?php echo htmlspecialchars($product['ProductName']); ?></h3>
                         <p><?php echo htmlspecialchars($product['ProductDescription']); ?></p>

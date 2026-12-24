@@ -23,7 +23,7 @@ $total_amount = $order['TotalAmount'] ?? 0; // Replace with your column name or 
 
 include 'includes/header.php';
 ?>
-<link rel="stylesheet" href="css/payment.css">
+<link rel="stylesheet" href="CSS/payment.css">
 <main class="container">
     <h1>Make Payment</h1>
     <form action="payment_process.php" method="POST">

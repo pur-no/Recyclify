@@ -45,8 +45,8 @@ foreach ($order_products as $product) {
 $delivery_status = $order['Status'] ?? 'Pending';
 ?>
 
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/order_success.css">
+<link rel="stylesheet" href="CSS/style.css">
+<link rel="stylesheet" href="CSS/order_success.css">
 
 <main class="container">
     <h1>Order Confirmation</h1>

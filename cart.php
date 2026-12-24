@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once 'includes/session.php';
 include 'includes/db_connect.php';
 include 'includes/header.php';
 
@@ -33,8 +33,8 @@ if (!empty($_SESSION['cart'])) {
 }
 ?>
 
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/cart.css">
+<link rel="stylesheet" href="CSS/style.css">
+<link rel="stylesheet" href="CSS/cart.css">
 
 <main class="container">
     <h1>Your Cart</h1>

@@ -1,12 +1,12 @@
 <?php
 // Start the session
-session_start();
+require_once 'includes/session.php';
 
 // Include the header (navbar, etc.)
 include 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/index.css">
+<link rel="stylesheet" href="CSS/index.css">
 
 <main class="container">
 
@@ -88,7 +88,7 @@ include 'includes/header.php';
         </div>
     </section>
 </main>
-<script src="js/dark_mode.js"></script>
+<script src="JS/dark_mode.js"></script>
 <?php
 // Include the footer
 include 'includes/footer.php';

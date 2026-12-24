@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once 'includes/session.php';
 include 'includes/header.php';
 include 'includes/db_connect.php'; // Include database connection
 
@@ -16,8 +16,8 @@ if (isset($_GET['edit_profile']) && $_GET['edit_profile'] == 'true') {
 }
 ?>
 
-<link rel="stylesheet" href="css/user_dashboard.css">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="CSS/user_dashboard.css">
+<link rel="stylesheet" href="CSS/style.css">
 
 <main class="dashboard-container">
     <!-- Dashboard Header -->

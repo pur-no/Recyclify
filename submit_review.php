@@ -74,8 +74,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <title>Submit Review</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/submit_review.css">
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/submit_review.css">
 </head>
 <body>
 

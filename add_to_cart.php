@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once 'includes/session.php';
 
 // Check if product ID is provided
 if (!isset($_GET['id'])) {
