@@ -1,0 +1,10 @@
+# GitHub Pages publishes only index.html and demo/. The PHP application can't run there.
+exclude:
+  - "*.php"
+  - CSS
+  - JS
+  - README.md
+  - database
+  - images
+  - includes
+  - uploads
