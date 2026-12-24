@@ -3,7 +3,7 @@ require_once 'includes/session.php';
 include 'includes/db_connect.php';
 
 // Ensure the user is logged in, has the correct role, and the request is POST
-if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'seller' || $_SERVER['REQUEST_METHOD'] !== 'POST') {
+if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'seller' || $_SERVER['REQUEST_METHOD'] !== 'POST' || !csrf_valid()) {
     header("Location: login.php");
     exit;
 }

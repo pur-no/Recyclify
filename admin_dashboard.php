@@ -78,7 +78,11 @@ try {
                             <td><?php echo htmlspecialchars($user['Role']); ?></td>
                             <td class="actions">
                                 <a href="edit_user.php?id=<?php echo $user['UserID']; ?>">Edit</a>
-                                <a href="delete_user.php?id=<?php echo $user['UserID']; ?>" onclick="return confirm('Are you sure you want to delete this user?');">Delete</a>
+                                <form action="delete_user.php" method="POST" onsubmit="return confirm('Are you sure you want to delete this user?');">
+                                    <?= csrf_field() ?>
+                                    <input type="hidden" name="id" value="<?php echo $user['UserID']; ?>">
+                                    <button type="submit">Delete</button>
+                                </form>
                             </td>
                         </tr>
                     <?php endwhile; ?>

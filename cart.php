@@ -9,7 +9,7 @@ if (!isset($_SESSION['cart'])) {
 }
 
 // Handle update/remove functionality
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+if ($_SERVER['REQUEST_METHOD'] == 'POST' && csrf_valid()) {
     if (isset($_POST['remove'])) {
         // Remove product from cart
         $product_id = (int)$_POST['product_id'];
@@ -64,6 +64,7 @@ if (!empty($_SESSION['cart'])) {
 
                             <!-- Remove from Cart Form -->
                             <form action="cart.php" method="POST" style="display:inline;">
+                                <?= csrf_field() ?>
                                 <input type="hidden" name="product_id" value="<?php echo $product['ProductID']; ?>">
                                 <button type="submit" name="remove">Remove</button>
                             </form>

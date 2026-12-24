@@ -38,7 +38,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $description = trim($_POST['description']);
 
     // Validate inputs
-    if (empty($product_name) || empty($price) || empty($category_id) || empty($product_condition)) {
+    if (!csrf_valid()) {
+        $error = "Your session expired. Please try again.";
+    } elseif (empty($product_name) || empty($price) || empty($category_id) || empty($product_condition)) {
         $error = "All fields are required.";
     } elseif (!is_numeric($price) || $price <= 0) {
         $error = "Price must be a positive number.";
@@ -90,6 +92,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php if (!empty($error)) { echo "<p class='error'>$error</p>"; } ?>
 
     <form action="edit_product.php?id=<?php echo htmlspecialchars($product['ProductID']); ?>" method="POST">
+        <?= csrf_field() ?>
         <label for="product_name">Product Name</label>
         <input type="text" name="product_name" id="product_name" 
                value="<?php echo htmlspecialchars($product['ProductName']); ?>" required>

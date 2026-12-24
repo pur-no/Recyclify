@@ -109,7 +109,20 @@ table tr:hover {
 }
 
 /* Action Links */
-.actions a {
+.actions form {
+    display: inline;
+}
+
+.actions button {
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+.actions a,
+.actions button {
     color: #2980b9;
     text-decoration: none;
     font-weight: 500;
@@ -117,7 +130,8 @@ table tr:hover {
     transition: color 0.3s ease, transform 0.3s ease;
 }
 
-.actions a:hover {
+.actions a:hover,
+.actions button:hover {
     color: #e74c3c;
     text-decoration: underline;
     transform: translateX(5px);
