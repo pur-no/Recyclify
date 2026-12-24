@@ -1,4 +1,8 @@
 <?php
+// Many pages redirect after including the header, which fails unless output is held back.
+// XAMPP buffers output by default, but other PHP setups may not.
+ob_start();
+
 // Starts the session and provides the CSRF token shared by every form.
 if (session_status() === PHP_SESSION_NONE) {
     session_start([

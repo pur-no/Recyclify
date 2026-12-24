@@ -28,7 +28,7 @@ if (isset($_GET['edit_profile']) && $_GET['edit_profile'] == 'true') {
 
     <!-- Profile Section -->
     <section class="dashboard-profile">
-        <img src="images/<?php echo htmlspecialchars($_SESSION['profile_image'] ?? 'default.jpg'); ?>" alt="Profile Image">
+        <img src="images/<?php echo htmlspecialchars($_SESSION['profile_image'] ?? 'logo_recyclify.png'); ?>" alt="Profile Image">
         <div class="dashboard-profile-info">
             <p><strong>Name:</strong> <?php echo htmlspecialchars($_SESSION['username']); ?></p>
             <p><strong>Email:</strong> <?php echo htmlspecialchars($_SESSION['email']); ?></p>
