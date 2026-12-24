@@ -1,17 +1,5 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start([
-        'cookie_lifetime' => 86400, // 1 day
-        'cookie_secure'   => true,
-        'cookie_httponly' => true,
-        'use_strict_mode' => true
-    ]);
-}
-
-// Initialize CSRF token if not exists
-if (empty($_SESSION['csrf_token'])) {
-    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-}
+require_once __DIR__ . '/session.php';
 
 // Theme handling with session fallback
 $theme = $_SESSION['theme'] ?? 'light';
@@ -58,7 +46,7 @@ $cart_items_count = isset($_SESSION['cart']) ? count($_SESSION['cart']) : 0;
         </div>
         
         <a href="index.php" class="logo">
-            <img src="images/Recyclify_bd.png" alt="Recyclify Logo" height="40">
+            <img src="images/Recyclify%20bd.png" alt="Recyclify Logo" height="40">
         </a>
 
         <ul class="navbar" id="menu">
@@ -68,13 +56,20 @@ $cart_items_count = isset($_SESSION['cart']) ? count($_SESSION['cart']) : 0;
             
             <li>
                 <a href="cart.php" class="cart-btn">
-                    <i class="fas fa-shopping-cart"></i>
+                    <i class="fas fa-shopping-cart"></i> Cart
                     <?php if($cart_items_count > 0): ?>
                         <span class="cart-badge"><?= $cart_items_count ?></span>
                     <?php endif; ?>
                 </a>
             </li>
             
+            <?php if (isset($_SESSION['user_id'])): ?>
+                <li><a href="<?= dashboard_url() ?>">Dashboard</a></li>
+                <li><a href="logout.php">Logout</a></li>
+            <?php else: ?>
+                <li><a href="login.php">Login</a></li>
+            <?php endif; ?>
+
             <li>
                 <a href="?toggle_theme=1" class="btn-toggle">
                     <i class="fas fa-<?= $theme === 'dark' ? 'sun' : 'moon' ?>"></i>

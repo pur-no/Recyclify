@@ -1,12 +1,12 @@
 <?php
-session_start();
-require 'db_connect.php';
+require_once 'includes/session.php';
+require 'includes/db_connect.php';
 
 // Rate limiting - max 5 attempts per 15 minutes
 $max_attempts = 5;
 $lockout_time = 900; // 15 minutes in seconds
 
-if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+if (!csrf_valid()) {
     header("Location: login.php?error=invalid_request");
     exit;
 }
@@ -36,17 +36,21 @@ if ($user && password_verify($password, $user['Password'])) {
     $pdo->prepare("DELETE FROM login_attempts WHERE ip = ?")->execute([$ip]);
     
     session_regenerate_id(true);
+    $cart = $_SESSION['cart'] ?? [];
     $_SESSION = [
         'user_id' => $user['UserID'],
-        'username' => htmlspecialchars($user['Name']),
-        'email' => htmlspecialchars($user['Email']),
+        'username' => $user['Name'],
+        'email' => $user['Email'],
         'role' => $user['Role'],
+        'phone' => $user['phone'],
+        'address' => $user['address'],
+        'profile_image' => $user['profile_image'],
+        'cart' => $cart,
         'last_login' => time()
     ];
     
-    // Redirect based on role
-    header("Location: " . ($user['Role'] === 'admin' ? 'admin_dashboard.php' : 
-                         ($user['Role'] === 'company' ? 'company_dashboard.php' : 'user_dashboard.php')));
+    // Return to the page that asked for the login, or go to the dashboard for this role
+    header("Location: " . (safe_redirect($_POST['redirect'] ?? null) ?? dashboard_url()));
     exit;
 } else {
     // Failed login - record attempt

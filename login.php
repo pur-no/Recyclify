@@ -1,3 +1,13 @@
+<?php
+require_once 'includes/session.php';
+
+$errors = [
+    'invalid_request'     => 'Your session expired. Please try again.',
+    'too_many_attempts'   => 'Too many failed attempts. Please wait 15 minutes and try again.',
+    'invalid_credentials' => 'Incorrect email or password.',
+];
+$redirect = safe_redirect($_GET['redirect'] ?? null);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,6 +23,10 @@
             <h2>Login</h2>
 
             <form action="login_process.php" method="POST">
+                <?= csrf_field() ?>
+                <?php if ($redirect): ?>
+                    <input type="hidden" name="redirect" value="<?= htmlspecialchars($redirect) ?>">
+                <?php endif; ?>
                 <label for="email">Email:</label>
                 <input type="email" id="email" name="email" required aria-label="Email Address">
 
@@ -30,11 +44,11 @@
 
             <!-- Display error or success messages -->
             <?php if (isset($_GET['error'])) : ?>
-                <p class="error-message"><?php echo $_GET['error']; ?></p>
+                <p class="error-message"><?= htmlspecialchars($errors[$_GET['error']] ?? 'Something went wrong. Please try again.') ?></p>
             <?php endif; ?>
 
             <?php if (isset($_GET['success'])) : ?>
-                <p class="success-message"><?php echo $_GET['success']; ?></p>
+                <p class="success-message"><?= htmlspecialchars($_GET['success']) ?></p>
             <?php endif; ?>
 
             <div class="register-link">
