@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once 'includes/session.php';
 include 'includes/db_connect.php';
 
 // Ensure the user is logged in
@@ -21,9 +21,10 @@ $stmt = $pdo->prepare("
     SELECT od.ProductID, p.ProductName
     FROM order_details od
     JOIN products p ON od.ProductID = p.ProductID
-    WHERE od.OrderID = ?
+    JOIN orders o ON od.OrderID = o.OrderID
+    WHERE od.OrderID = ? AND o.UserID = ?
 ");
-$stmt->execute([$order_id]);
+$stmt->execute([$order_id, $_SESSION['user_id']]);
 $order_products = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 // If the order doesn't exist or has no products, redirect
@@ -39,7 +40,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $rating = $_POST['review_rating'];
 
     // Validate inputs
-    if (empty($review_text) || $rating < 1 || $rating > 5) {
+    if (!csrf_valid()) {
+        echo "<div class='error'>Your session expired. Please try again.</div>";
+    } elseif (!in_array((int)$product_id, array_column($order_products, 'ProductID'), true)) {
+        echo "<div class='error'>That product is not part of this order.</div>";
+    } elseif (empty($review_text) || $rating < 1 || $rating > 5) {
         echo "<div class='error'>Please provide a valid review and rating (1-5).</div>";
     } else {
         // Checking if the user has already reviewed this product
@@ -76,8 +81,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <h2>Submit Review for Order #<?php echo htmlspecialchars($order_id); ?></h2>
 
-<form method="POST" action="submit_review.php?order_id=<?php echo htmlspecialchars($order_id); ?>">
     <?php foreach ($order_products as $product): ?>
+<form method="POST" action="submit_review.php?order_id=<?php echo htmlspecialchars($order_id); ?>">
+        <?= csrf_field() ?>
         <div>
             <h3><?php echo htmlspecialchars($product['ProductName']); ?></h3>
             <input type="hidden" name="product_id" value="<?php echo htmlspecialchars($product['ProductID']); ?>">
@@ -94,10 +100,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <option value="5">5 - Excellent</option>
             </select><br><br>
         </div>
-    <?php endforeach; ?>
-
     <button type="submit" class="btn">Submit Review</button>
 </form>
+    <?php endforeach; ?>
 
 </body>
 </html>

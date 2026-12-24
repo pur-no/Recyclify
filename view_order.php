@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once 'includes/session.php';
 include 'includes/db_connect.php';
 include 'includes/header.php';
 
@@ -15,7 +15,7 @@ $stmt = $pdo->prepare("SELECT * FROM orders WHERE OrderID = ?");
 $stmt->execute([$order_id]);
 $order = $stmt->fetch(PDO::FETCH_ASSOC);
 
-if (!$order) {
+if (!$order || !can_access_order($order)) {
     echo "Order not found.";
     exit();
 }
