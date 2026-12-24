@@ -1,8 +1,8 @@
 <?php
 include 'includes/db_connect.php';
 
-$product_id = $_GET['product_id'];
-$stmt = $pdo->prepare("SELECT * FROM Reviews WHERE ProductID = ?");
+$product_id = $_GET['product_id'] ?? null;
+$stmt = $pdo->prepare("SELECT * FROM reviews WHERE ProductID = ?");
 $stmt->execute([$product_id]);
 $reviews = $stmt->fetchAll(PDO::FETCH_ASSOC);
 

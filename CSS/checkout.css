@@ -1,5 +1,5 @@
 /* General Container Styling */
-.container {
+main.container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 20px;
@@ -190,4 +190,20 @@ h1 {
     .cart-total {
         text-align: center;
     }
+}
+
+.billing-info input,
+.billing-info textarea,
+.billing-info select {
+    box-sizing: border-box;
+}
+
+.billing-info select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1em;
+    background-color: #f9f9f9;
 }

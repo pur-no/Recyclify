@@ -4,7 +4,7 @@ include 'includes/header.php';
 include 'includes/db_connect.php';
 
 // Fetch all products from the database
-$stmt = $pdo->query("SELECT * FROM products");
+$stmt = $pdo->query("SELECT * FROM products WHERE status = 'available'");
 $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
@@ -13,16 +13,16 @@ $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <div class="product-grid">
         <?php foreach ($products as $product): ?>
             <div class="product-card">
-                <h3><?php echo htmlspecialchars($product['name']); ?></h3>
-                <p><?php echo htmlspecialchars($product['description']); ?></p>
-                <p>Price: $<?php echo number_format($product['price'], 2); ?></p>
-                <img src="uploads/<?php echo htmlspecialchars($product['image']); ?>" alt="Product Image">
+                <h3><?php echo htmlspecialchars($product['ProductName']); ?></h3>
+                <p><?php echo htmlspecialchars($product['ProductDescription'] ?? ''); ?></p>
+                <p>Price: $<?php echo number_format($product['Price'], 2); ?></p>
+                <img src="uploads/product_images/<?php echo htmlspecialchars($product['Image'] ?? ''); ?>" alt="Product Image">
 
                 <!-- Add to Cart or Buy Now -->
                 <?php if (isset($_SESSION['user_id'])): ?>
-                    <a href="buy_product.php?id=<?php echo $product['id']; ?>" class="btn">Buy Now</a>
+                    <a href="buy_product.php?id=<?php echo $product['ProductID']; ?>" class="btn">Buy Now</a>
                 <?php else: ?>
-                    <a href="login.php?redirect=<?php echo urlencode('buy_product.php?id=' . $product['id']); ?>" class="btn">Login to Buy</a>
+                    <a href="login.php?redirect=<?php echo urlencode('buy_product.php?id=' . $product['ProductID']); ?>" class="btn">Login to Buy</a>
                 <?php endif; ?>
             </div>
         <?php endforeach; ?>

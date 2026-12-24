@@ -1,5 +1,5 @@
 
-<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="CSS/footer.css">
 <footer>
     <div class="container">
         <div class="footer-content">

@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once 'includes/session.php';
 include 'includes/header.php';
 include 'includes/db_connect.php'; // Include database connection
 
@@ -29,17 +29,17 @@ try {
 }
 ?>
 
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/product_details.css">
+<link rel="stylesheet" href="CSS/style.css">
+<link rel="stylesheet" href="CSS/product_details.css">
 
 <main class="container">
     <h1><?php echo htmlspecialchars($product['ProductName']); ?></h1>
 
     <div class="product-details">
     <img 
-    src="images/<?php echo htmlspecialchars($product['Image'] ?? 'default_product.png'); ?>" 
+    src="uploads/product_images/<?php echo htmlspecialchars($product['Image'] ?? 'default_product.png'); ?>" 
     alt="<?php echo htmlspecialchars($product['ProductName'] ?? 'Product'); ?>" 
-    onerror="this.src='images/default_product.png';">
+    onerror="this.src='images/logo_recyclify.png';">
 
 
         <div class="product-info">

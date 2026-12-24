@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once 'includes/session.php';
 include 'includes/header.php';
 include 'includes/db_connect.php'; // Include database connection
 
@@ -16,8 +16,8 @@ if (isset($_GET['edit_profile']) && $_GET['edit_profile'] == 'true') {
 }
 ?>
 
-<link rel="stylesheet" href="css/user_dashboard.css">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="CSS/user_dashboard.css">
+<link rel="stylesheet" href="CSS/style.css">
 
 <main class="dashboard-container">
     <!-- Dashboard Header -->
@@ -28,7 +28,7 @@ if (isset($_GET['edit_profile']) && $_GET['edit_profile'] == 'true') {
 
     <!-- Profile Section -->
     <section class="dashboard-profile">
-        <img src="images/<?php echo htmlspecialchars($_SESSION['profile_image'] ?? 'default.jpg'); ?>" alt="Profile Image">
+        <img src="images/<?php echo htmlspecialchars($_SESSION['profile_image'] ?? 'logo_recyclify.png'); ?>" alt="Profile Image">
         <div class="dashboard-profile-info">
             <p><strong>Name:</strong> <?php echo htmlspecialchars($_SESSION['username']); ?></p>
             <p><strong>Email:</strong> <?php echo htmlspecialchars($_SESSION['email']); ?></p>

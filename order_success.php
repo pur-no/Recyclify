@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once 'includes/session.php';
 include 'includes/db_connect.php';
 include 'includes/header.php';
 
@@ -15,14 +15,14 @@ $stmt = $pdo->prepare("SELECT o.*, u.Name AS UserName FROM orders o JOIN users u
 $stmt->execute([$order_id]);
 $order = $stmt->fetch(PDO::FETCH_ASSOC);
 
-if (!$order) {
+if (!$order || !can_access_order($order)) {
     header("Location: order_history.php");
     exit();
 }
 
 // Fetch products associated with the order
 $product_stmt = $pdo->prepare("
-    SELECT p.ProductID, p.ProductName, p.Price, od.Quantity 
+    SELECT p.ProductID, p.ProductName, od.Price, od.Quantity 
     FROM order_details od
     INNER JOIN products p ON od.ProductID = p.ProductID
     WHERE od.OrderID = ?
@@ -45,8 +45,8 @@ foreach ($order_products as $product) {
 $delivery_status = $order['Status'] ?? 'Pending';
 ?>
 
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/order_success.css">
+<link rel="stylesheet" href="CSS/style.css">
+<link rel="stylesheet" href="CSS/order_success.css">
 
 <main class="container">
     <h1>Order Confirmation</h1>

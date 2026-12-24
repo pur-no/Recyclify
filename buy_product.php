@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once 'includes/session.php';
 
 // Check if the user is logged in
 if (!isset($_SESSION['user_id'])) {
@@ -31,7 +31,7 @@ if (!$product) {
 }
 
 // Check product availability
-if ($product['ProductStatus'] === 'Out of Stock' || $product['ProductStatus'] === 'Discontinued') {
+if ($product['status'] !== 'available') {
     $_SESSION['error_message'] = 'Sorry, this product is currently unavailable.';
     header("Location: all_products.php");
     exit();
@@ -54,8 +54,8 @@ $_SESSION['product_to_buy'] = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Buy Product</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/buy_product.css">
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/buy_product.css">
 </head>
 <body>
     <div class="product-details-container">
@@ -68,16 +68,16 @@ $_SESSION['product_to_buy'] = [
             
             // Check if the image exists, otherwise use the default image
             if (!file_exists($image_path)) {
-                $image_path = 'images/default_product.png';
+                $image_path = 'images/logo_recyclify.png';
             }
             ?>
-            <img src="<?php echo $image_path; ?>" alt="Product Image" onerror="this.src='images/default_product.png';">
+            <img src="<?php echo $image_path; ?>" alt="Product Image" onerror="this.src='images/logo_recyclify.png';">
             <p><strong>Price:</strong> $<?php echo number_format($product['Price'], 2); ?></p>
             <p><strong>Description:</strong> <?php echo htmlspecialchars($product['ProductDescription']); ?></p>
         </div>
 
         <!-- Proceed to Checkout Button -->
-        <a href="checkout.php?id=<?php echo $product['ProductID']; ?>" class="btn">Proceed to Checkout</a>
+        <a href="add_to_cart.php?id=<?php echo $product['ProductID']; ?>" class="btn">Add to Cart</a>
     </div>
 </body>
 </html>

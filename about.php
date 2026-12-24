@@ -1,7 +1,7 @@
 <?php include 'includes/header.php'; ?>
 
-<link rel="stylesheet" href="css/about.css">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="CSS/about.css">
+<link rel="stylesheet" href="CSS/style.css">
 
 <main class="about-container">
     <header class="about-header">

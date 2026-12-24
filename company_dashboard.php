@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once 'includes/session.php';
 include 'includes/header.php';
 include 'includes/db_connect.php'; // Include database connection
 
@@ -10,8 +10,8 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] != 'company') {
 }
 
 ?>
-<link rel="stylesheet" href="css/company_dashboard.css">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="CSS/company_dashboard.css">
+<link rel="stylesheet" href="CSS/style.css">
 
 <main class="dashboard-container">
     <!-- Dashboard Header -->

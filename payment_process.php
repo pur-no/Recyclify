@@ -1,26 +1,30 @@
 <?php
-session_start();
+require_once 'includes/session.php';
 include 'includes/db_connect.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!csrf_valid()) {
+        header("Location: user_dashboard.php?error=invalid_request");
+        exit();
+    }
+
     $order_id = $_POST['order_id'] ?? null;
-    $amount = $_POST['amount'] ?? 0;
     $payment_method = $_POST['payment_method'] ?? '';
 
     // Validate inputs
     if (!$order_id || !is_numeric($order_id) || empty($payment_method)) {
-        header("Location: payment.php?order_id=$order_id&error=invalid_input");
+        header("Location: order_history.php");
         exit();
     }
 
     try {
         // Fetch PaymentID from orders table
-        $stmt = $pdo->prepare("SELECT PaymentID FROM orders WHERE OrderID = ?");
+        $stmt = $pdo->prepare("SELECT UserID, PaymentID FROM orders WHERE OrderID = ?");
         $stmt->execute([$order_id]);
         $order = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if (!$order || !$order['PaymentID']) {
-            header("Location: payment.php?order_id=$order_id&error=order_not_found");
+        if (!$order || !can_access_order($order)) {
+            header("Location: order_history.php");
             exit();
         }
 

@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once 'includes/session.php';
 include 'includes/db_connect.php';
 include 'includes/header.php';
 
@@ -23,8 +23,8 @@ if (empty($orders)) {
 
 ?>
 
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/order_history.css">
+<link rel="stylesheet" href="CSS/style.css">
+<link rel="stylesheet" href="CSS/order_history.css">
 
 <main class="container">
     <h1>Your Order History</h1>

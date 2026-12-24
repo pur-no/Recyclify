@@ -1,8 +1,7 @@
 <?php
-<?php
-session_start();
+require_once 'includes/session.php';
 
-if (isset($_GET['theme'])) {
+if (in_array($_GET['theme'] ?? '', ['light', 'dark'], true)) {
     $_SESSION['theme'] = $_GET['theme'];
     echo json_encode(['success' => true]);
 } else {
