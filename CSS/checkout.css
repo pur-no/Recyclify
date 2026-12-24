@@ -191,3 +191,19 @@ h1 {
         text-align: center;
     }
 }
+
+.billing-info input,
+.billing-info textarea,
+.billing-info select {
+    box-sizing: border-box;
+}
+
+.billing-info select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1em;
+    background-color: #f9f9f9;
+}

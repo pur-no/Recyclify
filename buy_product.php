@@ -31,7 +31,7 @@ if (!$product) {
 }
 
 // Check product availability
-if ($product['ProductStatus'] === 'Out of Stock' || $product['ProductStatus'] === 'Discontinued') {
+if ($product['status'] !== 'available') {
     $_SESSION['error_message'] = 'Sorry, this product is currently unavailable.';
     header("Location: all_products.php");
     exit();
@@ -77,7 +77,7 @@ $_SESSION['product_to_buy'] = [
         </div>
 
         <!-- Proceed to Checkout Button -->
-        <a href="checkout.php?id=<?php echo $product['ProductID']; ?>" class="btn">Proceed to Checkout</a>
+        <a href="add_to_cart.php?id=<?php echo $product['ProductID']; ?>" class="btn">Add to Cart</a>
     </div>
 </body>
 </html>
