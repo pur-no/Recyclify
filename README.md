@@ -2,6 +2,10 @@
 
 A marketplace for second-hand and recycled products, written in PHP and MySQL. Payments are simulated.
 
+**Demo:** https://pur-no.github.io/recyclify/
+
+The demo in `demo/` is a separate static version for GitHub Pages, which can't run PHP or MySQL. It uses sample products and keeps everything in the visitor's browser. GitHub Pages republishes it whenever `main` changes.
+
 ## Run it locally
 
 You need PHP 8 with the `pdo_mysql` and `fileinfo` extensions, and MySQL or MariaDB. XAMPP includes all of these.
