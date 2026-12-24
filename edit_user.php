@@ -34,7 +34,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $role = trim($_POST['role']);
     
     // Validate input
-    if (empty($name) || empty($email) || empty($role)) {
+    if (!csrf_valid()) {
+        $error = "Your session expired. Please try again.";
+    } elseif (empty($name) || empty($email) || empty($role)) {
         $error = "All fields are required!";
     } else {
         // Update the user in the database
@@ -70,6 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
         <form action="edit_user.php?id=<?php echo $user['UserID']; ?>" method="POST">
+            <?= csrf_field() ?>
             <label for="name">Name:</label>
             <input type="text" id="name" name="name" value="<?php echo htmlspecialchars($user['Name']); ?>" required>
 
@@ -80,6 +83,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <select id="role" name="role" required>
                 <option value="user" <?php echo ($user['Role'] === 'user') ? 'selected' : ''; ?>>User</option>
                 <option value="company" <?php echo ($user['Role'] === 'company') ? 'selected' : ''; ?>>Company</option>
+                <?php if ($user['Role'] === 'admin'): ?>
+                    <option value="admin" selected>Admin</option>
+                <?php endif; ?>
             </select>
 
             <button type="submit">Update User</button>

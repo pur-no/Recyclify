@@ -8,8 +8,14 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
     exit;
 }
 
+// Deleting must come from the button on the admin dashboard, never from a plain link
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !csrf_valid()) {
+    header("Location: admin_dashboard.php?error=invalid_request");
+    exit;
+}
+
 // Get the UserID from the request
-$user_id = $_GET['id'] ?? null;
+$user_id = $_POST['id'] ?? null;
 
 if (!$user_id) {
     header("Location: admin_dashboard.php?error=InvalidUser");
